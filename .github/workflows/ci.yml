@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate relocation notice
+        run: |
+          test -f README.md
+          grep -Fq 'https://github.com/fyrvakt/fyrvakt' README.md
